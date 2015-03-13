@@ -51,7 +51,7 @@ Click on images to enlarge.
 
 [![](https://github.com/diegonc/packet-bnetp/blob/master/screenshots/thumbs/bnetp_0x0f_channel_flags.jpg)](https://github.com/diegonc/packet-bnetp/blob/master/screenshots/bnetp_0x0f_channel_flags.png)
 [![](https://github.com/diegonc/packet-bnetp/blob/master/screenshots/thumbs/bnetp_0x0f_user_flags.jpg)](https://github.com/diegonc/packet-bnetp/blob/master/screenshots/bnetp_0x0f_user_flags.png)
-[![](https://raw.githubusercontent.com/diegonc/packet-bnetp/master/screenshots/thumbs/bnetp_0x50.jpg')](https://github.com/diegonc/packet-bnetp/blob/master/screenshots/bnetp_0x50.png)
+[![](https://github.com/diegonc/packet-bnetp/blob/master/screenshots/thumbs/bnetp_0x50.jpg)](https://github.com/diegonc/packet-bnetp/blob/master/screenshots/bnetp_0x50.png)
 
 ## Understanding protocol
 Here is [the protocol documentation](http://bnetdocs.org/) which was used for creating packet-bnetp.
