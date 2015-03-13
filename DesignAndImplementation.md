@@ -78,11 +78,11 @@ dissected  may be created. However for easy of use it is recommended to
 define constructor functions that return an instance of a predefined type
 of instruction.
 
-The [predefined set of instructions](PredefinedInstructions.md) available in _packet-bnetp_ that
+The [predefined set of instructions](https://github.com/diegonc/packet-bnetp/wiki/PredefinedInstructions) available in _packet-bnetp_ that
 implements field description and control flow is shown in the following
 figure:
 
-![http://packet-bnetp.googlecode.com/svn/resources/images/instruction-set.png](http://packet-bnetp.googlecode.com/svn/resources/images/instruction-set.png)
+![Instruction Set](https://github.com/diegonc/packet-bnetp/blob/master/docs/images/instruction-set.png)
 
 Instruction's constructors are named after its class name. The specification
 of a packet format then looks like the following example:
