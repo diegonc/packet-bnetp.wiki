@@ -1,4 +1,6 @@
-<wiki:gadget border="0" width="100%" url="http://packet-bnetp.googlecode.com/svn/resources/gadgets/message.xml" up\_class="noteimportant" up\_message="This document is not complete."/>
+#Design and Implementation
+
+> This document is not complete.
 
 ## Requirements
 
@@ -45,11 +47,11 @@ limited control flow:
 
 Instructions are implemented as an object that provides the IInstruction
 interface:
-<pre>
-IInstruction {<br>
-dissect (c: Context)<br>
-}<br>
-</pre>
+
+    IInstruction {
+        dissect (c: Context)
+    }
+
 where the _dissect_ method implements the desired effect of the instruction.
 
 Memory regions are implemented as a table of blocks of instructions indexed
@@ -65,11 +67,11 @@ beginning to end.
 
 A Server region with only one block that prints a greeting message when
 called, assuming its id is 1, may thus look like this:
-```
-	SPacketDescription = {
-		[1] = { dissect = function (self, context) info("Hello World!") end }
-	}
-```
+
+    SPacketDescription = {
+        [1] = { dissect = function (self, context) info("Hello World!") end }
+    }
+
 Due to the dynamic nature of the Lua language the _instruction set_ is not
 fixed and new instructions suitable to the needs of the protocol being
 dissected  may be created. However for easy of use it is recommended to
@@ -85,31 +87,29 @@ figure:
 Instruction's constructors are named after its class name. The specification
 of a packet format then looks like the following example:
 
-<pre>
---[[<br>
-Message ID:    0x72<br>
-Message Name:  SID_CLANCREATIONINVITATION<br>
-Direction:     Server -> Client (Received)<br>
-Used By:       Warcraft III: The Frozen Throne, Warcraft III<br>
-Format:        (DWORD) Cookie<br>
-(DWORD) Clan Tag<br>
-(STRING) Clan Name<br>
-(STRING) Inviter's username<br>
-(BYTE) Number of users being invited<br>
-(STRING) [] List of users being invited<br>
-Remarks:       Received when a user is inviting you to create a new clan on<br>
-Battle.net.<br>
-Related:       [0x72] SID_CLANCREATIONINVITATION (C->S)<br>
-]]<br>
-#define SID_CLANCREATIONINVITATION 0xFF72<br>
-[SID_CLANCREATIONINVITATION] = { -- 0x72<br>
-uint32("Cookie", base.HEX),<br>
-uint32("Clan Tag"),<br>
-stringz("Clan Name"),<br>
-stringz("Inviter's username"),<br>
-uint8{label="Number of users being invited", key="users"},<br>
-iterator{refkey="users", label="Invited users", repeated={<br>
-stringz("Name"),<br>
-}},<br>
-}<br>
-</pre>
+    --[[
+        Message ID:    0x72
+        Message Name:  SID_CLANCREATIONINVITATION
+        Direction:     Server -> Client (Received)
+        Used By:       Warcraft III: The Frozen Throne, Warcraft III
+        Format:        (DWORD) Cookie
+                       (DWORD) Clan Tag
+                       (STRING) Clan Name
+                       (STRING) Inviter's username
+                       (BYTE) Number of users being invited
+                       (STRING) [] List of users being invited
+       Remarks:       Received when a user is inviting you to create a new clan on
+                      Battle.net.<br>
+       Related:       [0x72] SID_CLANCREATIONINVITATION (C->S)
+    ]]
+    #define SID_CLANCREATIONINVITATION 0xFF72
+    [SID_CLANCREATIONINVITATION] = { -- 0x72
+        uint32("Cookie", base.HEX),
+        uint32("Clan Tag"),
+        stringz("Clan Name"),
+        stringz("Inviter's username"),
+        uint8{label="Number of users being invited", key="users"},
+        iterator{refkey="users", label="Invited users", repeated={
+            stringz("Name"),
+        }},
+    }
