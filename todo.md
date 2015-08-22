@@ -5,8 +5,16 @@
     * Other packet dependent information.
     * Some framework may be needed to specify this in the packet description.
       * See iterator suggestion lower.
-  * [statstring decoder](http://code.google.com/p/ghostplusplus/source/browse/trunk/ghost/util.cpp?r=321#520) game and user statstrings
-    * Client dependent data types.
+  * [statstring decoder](https://code.google.com/p/ghostplusplus/source/browse/trunk/ghost/util.cpp?r=550#522) game and user statstrings
+    * Use a [ByteArray](https://wiki.wireshark.org/LuaAPI/ByteArray) to store the decoded data and the tvb used by the _subpacket_ description. Possible implementation:
+
+            statstring {
+                dissect_as = {
+                    uint32 (...),
+                    ...
+                }
+            }
+    * Client dependent data types (to dissect the decoded statstring depending on client).
   * Add Config.client value to decide how to decode the raw data.
     * http dissector remembers that a connect proxy was used in previous packets, maybe our plugin can the same, remember clienttag since login?
   * Support different sessions of the protocol in the same capture file.
